@@ -90,10 +90,17 @@ img{max-width:100%;height:auto}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
 .beta-note{margin:.9rem 0 0;color:var(--ink2);font-size:var(--t-small)}
 .status{display:inline-flex;align-items:center;gap:.6rem;margin:1.5rem 0 0;color:var(--ink2);font-weight:800;font-size:var(--t-small)}
-/* Apple badge: official artwork, unmodified. 52px tall (Apple min 40px); clear space >= 1/4 height (13px) comes from the 1rem .actions gap and surrounding margins. */
-.store-badge{display:inline-flex;border-radius:.8rem;transition:transform .15s ease}
-.store-badge picture,.store-badge img{display:block;width:auto;height:52px}
+/* Apple badge: official artwork, unmodified (its own rounded shape and thin border are in the SVG). The link adds no background, border, padding or shadow.
+   54px tall on desktop, 48px on phones (Apple min 40px); clear space >= 1/4 height comes from the .actions gap and surrounding margins.
+   The radius only shapes the keyboard focus ring so it follows the badge's corners (~0.21 x height, plus the 3px outline offset). */
+.store-badge{--badge-h:54px;display:inline-flex;flex:none;padding:0;border:0;background:none;box-shadow:none;line-height:0;text-decoration:none;
+  border-radius:calc(var(--badge-h) * .21 + 3px);-webkit-tap-highlight-color:transparent;transition:transform .15s ease}
+.store-badge picture,.store-badge img{display:block;height:var(--badge-h);width:auto;aspect-ratio:119.66407/40}
+.store-badge:focus{outline:none}
+.store-badge:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:calc(var(--badge-h) * .21 + 3px)}
 @media (hover:hover) and (pointer:fine){ .store-badge:hover{transform:translateY(-1px)} }
+/* the companion button matches the badge's height so the pair lines up */
+.actions .button{min-height:54px;padding-block:0}
 .beta-link{margin:.5rem 0 0;color:var(--ink2);font-size:var(--t-small)}
 .beta-link a{color:inherit;font-weight:800}
 .beta-link a:hover{color:var(--ink)}
@@ -182,7 +189,9 @@ img{max-width:100%;height:auto}
 .mail{margin:.5rem 0 1.5rem;flex-wrap:wrap;column-gap:.3em;text-align:center}
 .mail .addr{white-space:nowrap}
 @media (max-width:30rem){
-  .actions .button{flex:1 1 100%}
+  .actions{flex-direction:column;align-items:center;gap:.875rem}
+  .store-badge{--badge-h:48px}
+  .actions .button{min-height:48px}
   .mail{display:flex;flex-direction:column;gap:0;width:100%}
   .mail .label{font-size:.9375rem;font-weight:800}
 }
